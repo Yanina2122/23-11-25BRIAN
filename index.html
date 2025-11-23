@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álbum: Nuestro Primer Mes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f4f9; /* Blanco muy suave */
+            --primary-color: #d81b60; /* Rosa Intenso (Para acentos clave) */
+            --secondary-color: #f8bbd0; /* Rosa Pastel */
+            --tertiary-color: #b3e5fc; /* Celeste Pastel (Para bordes de fotos) */
+            --text-dark: #212121; /* Negro Oscuro */
+            --text-light: #ffffff; /* Blanco */
+            --shadow-color: rgba(216, 27, 96, 0.2); 
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+            box-sizing: border-box;
+            background-image: linear-gradient(135deg, var(--bg-color) 0%, var(--secondary-color) 100%);
+        }
+
+        /* Estilos Generales de Pantallas */
+        .screen {
+            width: 100%;
+            max-width: 650px; 
+            text-align: center;
+            display: none; 
+            animation: fadeIn 1s;
+            border: 4px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 30px;
+            background: var(--text-light);
+            box-shadow: 0 15px 35px var(--shadow-color);
+        }
+        
+        .active { display: block; }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .slide-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        input {
+            background: var(--bg-color);
+            border: 2px solid var(--secondary-color);
+            color: var(--text-dark);
+            padding: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            text-align: center;
+            width: 80%;
+            max-width: 250px;
+            margin-bottom: 20px;
+            outline: none;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background: var(--primary-color);
+            border: none;
+            color: var(--text-light);
+            padding: 12px 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #e91e63;
+            transform: translateY(-2px);
+        }
+        
+        /* Estilos específicos del Álbum */
+        .photo-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 400px;
+        }
+
+        .slide-image {
+            max-width: 100%;
+            max-height: 400px; 
+            object-fit: contain;
+            /* Borde Celeste Pastel */
+            border: 5px solid var(--tertiary-color); 
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(179, 229, 252, 0.8);
+            border-radius: 8px;
+        }
+
+        .slide-text {
+            color: var(--text-dark);
+            background: var(--secondary-color);
+            padding: 20px;
+            /* Borde de acento Rosa Intenso */
+            border-left: 5px solid var(--primary-color); 
+            margin-top: 15px;
+            text-align: left;
+            font-size: 1.1rem;
+            white-space: pre-wrap;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+        
+        .navigation-buttons {
+            margin-top: 25px;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="screen-login" class="screen active">
+        <h1>NUESTRA PRIMER MES DE RECUERDOS</h1>
+        <img src="https://i.postimg.cc/VsG4dGGd/file-00000000459c720ebe95ebfcd4e0a0c3-(1).png" class="slide-image" style="max-height: 250px; border-color: var(--secondary-color);">
+        <p style="font-size: 1.2rem; color: var(--primary-color); font-weight: 600;">Introduce la fecha clave:</p>
+        <input type="text" id="loginInput" placeholder="DD/MM/AA" maxlength="8">
+        <br>
+        <button onclick="checkLogin()">INGRESAR</button>
+        <p id="loginError" style="color: var(--primary-color); display:none; font-weight: bold;">ACCESO DENEGADO. ¡Intenta de nuevo, amor!</p>
+    </div>
+
+    <div id="screen-album" class="screen">
+        <div id="album-container">
+            </div>
+        
+        <div class="navigation-buttons">
+            <button id="prevBtn" onclick="navigateSlide(-1)">⬅️ Anterior</button>
+            <button id="nextBtn" onclick="navigateSlide(1)">Siguiente ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        const LOGIN_PASS = "23/11/25";
+        let currentSlideIndex = 0;
+
+        // --- DATOS DEL ÁLBUM (26 DIAPOSITIVAS) ---
+        const slides = [
+            { 
+                title: "Te acordás ? Así te conquiste jaja así ibas a vivir mejor dicho..", 
+                image: "https://i.postimg.cc/C1J7Cmwv/IMG-20250810-WA0204.jpg" 
+            },
+            { 
+                title: "Algo más ? O que ?", 
+                image: "https://i.postimg.cc/JnKx3P1w/IMG-20250906-WA0879.jpg" 
+            },
+            { 
+                title: "Amooor nuncas más la vendimos y pensar que hoy la usamos las 2... Jajaja", 
+                image: "https://i.postimg.cc/4dwPvBXD/IMG-20250821-WA1371.jpg" 
+            },
+            { 
+                title: "Esa carita", 
+                image: "https://i.postimg.cc/XJxLKQn1/IMG-20251018-WA0769.jpg" 
+            },
+            { 
+                title: "Gracias por tu polenta dura mi amor...", 
+                image: "https://i.postimg.cc/NMbD8pQW/Screenshot-2025-11-23-17-33-32-629-com-whatsapp.jpg" 
+            },
+            { 
+                title: "Uno de los primeros apodos mi motomoto", 
+                image: "https://i.postimg.cc/FRGpbDhT/IMG-20251013-WA0999.jpg" 
+            },
+            { 
+                title: "Con tus pequeños detalles me fuiste enamorando", 
+                image: "https://i.postimg.cc/TwQ0jCRG/IMG-20250908-WA2046.jpg" 
+            },
+            { 
+                title: "Y más detallitos que me iban enamorando...", 
+                image: "https://i.postimg.cc/LXvDkNHH/IMG-20250925-WA2025.jpg" 
+            },
+            { 
+                title: "Te acordás ?", 
+                image: "https://i.postimg.cc/MTt50dWw/IMG-20250916-WA0320.jpg" 
+            },
+            { 
+                title: "Así fuiste metiéndote en mi cabeza y dándome cuenta que te necesitaba porque te veía en todos lados amor todo me recordaba a ti.", 
+                image: "https://i.postimg.cc/k4wsNfn5/IMG-20250925-WA2175.jpg" 
+            },
+            { 
+                title: "Todos mis creaciones tienen dueño y tendrán dueño te amo", 
+                image: "https://i.postimg.cc/26TGd2z6/IMG-20250927-WA0031.jpg" 
+            },
+            { 
+                title: "Regalos que me nacen para ti amor", 
+                image: "https://i.postimg.cc/W3S8mX2z/IMG-20251024-WA0595.jpg" 
+            },
+            { 
+                title: "Cuando vamos a ir por más helado ? No tengo otra foto amor jajaja ese día te odie por las chinelas pero igual te amo", 
+                image: "https://i.postimg.cc/6q30Mn3w/IMG-20251115-WA1675.jpg" 
+            },
+            { 
+                title: "Y me enamore de tu cara de jeta", 
+                image: "https://i.postimg.cc/Vv6RKn6S/IMG-20251026-WA0427.jpg" 
+            },
+            { 
+                title: "Teníamos que ir a la FNE en la ciudad cultural y terminamos yendo después de la FNE igual gracias amor te amo ( tenemos que salir más ) aver si te pones las pilas", 
+                image: "https://i.postimg.cc/vTBz0fBy/IMG-20251025-WA0013.jpg" 
+            },
+            { 
+                title: "No dudaría en estar con vos en las buenas y en las malas siempre amor no TE DEJARIA SOLO JAMAS LO HARIA SI ME NECESITAS YO ESTARÉ ALLI PARA TI", 
+                image: "https://i.postimg.cc/vTBz0fBY/Screenshot-2025-11-23-17-29-49-565-com-whatsapp.jpg" 
+            },
+            { 
+                title: "Te cuide y te cuidare estés bien o estes mal SIN QUE ME LO PIDAS YO LO HARE PORQUE ME NACE CUIDARTE Y NO DEJARTE SOLO", 
+                image: "https://i.postimg.cc/L5XTxLXB/IMG-20251115-193716.jpg" 
+            },
+            { 
+                title: "En tu proceso estaré siempre amor acompañadote", 
+                image: "https://i.postimg.cc/L5XTxLXB/IMG-20251115-193716.jpg" 
+            },
+            { 
+                title: "Jaja es un recuerdo", 
+                image: "https://i.postimg.cc/7hWNdhGW/1763119835735.png" 
+            },
+            { 
+                title: "Vamos por una pizza de huevo amor", 
+                image: "https://i.postimg.cc/hvjr2Tj1/IMG-20251113-WA1180.jpg" 
+            },
+            { 
+                title: "DESTRUCTOR !!! IGUAL AMOR TE AMO GRACIAS", 
+                image: "https://i.postimg.cc/B6JN1dfd/IMG-20251123-175238.jpg" 
+            },
+            { 
+                title: "Estaré contigo una y otra vez te quiero en mi pasado quiero que seas mi presente y mi futuro te amo", 
+                gallery: [
+                    "https://i.postimg.cc/BZYNXYYt/IMG-20251025-WA0017.jpg",
+                    "https://i.postimg.cc/Y9g84Y9h/IMG-20251025-WA0024.jpg",
+                    "https://i.postimg.cc/dtn6TqqB/IMG-20251025-WA0025.jpg"
+                ]
+            },
+            { 
+                title: "Lee con atención amor", 
+                image: "https://i.postimg.cc/qqRL1yRz/Picsart-25-11-23-12-05-05-627.jpg",
+                text: "Me basta con tu amor te amo, y eso me alcanza. Sin mentirte, siempre voy a cuidar de vos.\nCuando necesites algo llamame al celular que estare aunque no tenga Cole o plata siempre estaré.\nMiremos más allla sabes que puedes confiar en mí porque quiero volver a estar con vos, una y otra vez.\nPara mí ya eres prioridad, no tienes competencia con nadie\nTe amaré solo a ti, te respetaré, te daré tu lugar siempre, y contarás conmigo para lo que necesites.\nPero hay una condición: por favor, no me falles."
+            },
+            { 
+                title: "Grábate esto amor", 
+                image: "", 
+                text: "Aunque tengas dudas sobre mi, te prometo que no te fallare aunque estemos peleados, no te fallaré, aunque quieras distanciarte de mí, no te fallaré, no importa si y no me miras con lo mismo ojos de amor, no te fallaré, porque te amo y eso no cambiara"
+            },
+            { 
+                title: "Y recordá amor", 
+                image: "", 
+                text: "Te podré fallar con mi carácter, dramas y caprichos pero Yo nunca te fallaré con mi lealtad, de eso puedes estar seguro"
+            },
+            { 
+                title: "Te amo feliz 23/11/25", 
+                image: "https://i.postimg.cc/Gt2QXG2m/Air-Brush-20251123160635.jpg",
+                isFinal: true
+            }
+        ];
+        
+        // --- FUNCIONES DE NAVEGACIÓN Y ÁLBUM ---
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function checkLogin() {
+            const val = document.getElementById('loginInput').value.trim();
+            if (val === LOGIN_PASS) {
+                showScreen('screen-album');
+                renderSlide(); 
+            } else {
+                const btn = document.querySelector('#screen-login button');
+                btn.classList.add('shake');
+                document.getElementById('loginError').style.display = "block";
+                setTimeout(() => {
+                    btn.classList.remove('shake');
+                    document.getElementById('loginError').style.display = "none";
+                }, 1000);
+            }
+        }
+
+        function renderSlide() {
+            const slideData = slides[currentSlideIndex];
+            const container = document.getElementById('album-container');
+            
+            let htmlContent = `<div class="photo-slide">`;
+            
+            // Título 
+            htmlContent += `<p style="font-size: 0.9rem; color: #777;">Diapositiva ${currentSlideIndex + 1} de ${slides.length}</p>`;
+            htmlContent += `<h2 class="slide-title">${slideData.title}</h2>`;
+
+            // Imagen principal o Galería
+            if (slideData.gallery && slideData.gallery.length > 0) {
+                htmlContent += '<div style="display: flex; gap: 10px; justify-content: center;">';
+                slideData.gallery.forEach(imgUrl => {
+                    htmlContent += `<img src="${imgUrl}" class="slide-image" style="max-height: 200px; width: 30%;">`;
+                });
+                htmlContent += '</div>';
+            } else if (slideData.image) {
+                htmlContent += `<img src="${slideData.image}" class="slide-image">`;
+            }
+
+            // Texto (para los slides de promesa)
+            if (slideData.text) {
+                htmlContent += `<p class="slide-text">${slideData.text}</p>`;
+            }
+
+            htmlContent += `</div>`;
+            container.innerHTML = htmlContent;
+
+            // Actualizar botones
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = (currentSlideIndex === 0);
+            nextBtn.disabled = (currentSlideIndex === slides.length - 1);
+            
+            // Condición especial para el slide final (Solo para atrás)
+            if (slideData.isFinal) {
+                 nextBtn.style.display = 'none';
+                 prevBtn.style.display = 'inline-block';
+            } else {
+                 nextBtn.style.display = 'inline-block';
+            }
+        }
+
+        function navigateSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            
+            if (newIndex >= 0 && newIndex < slides.length) {
+                currentSlideIndex = newIndex;
+                renderSlide();
+            }
+        }
+
+    </script>
+</body>
+</html>
